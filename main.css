@@ -1,0 +1,280 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family:'Courier New', Courier, monospace;
+    background-color: blueviolet;
+    color: darkorange;
+    --popBg: blueviolet;
+    text-align: center;
+    z-index: 0;
+}
+
+h1{
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+/*Container / Canvas */
+
+#container{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    width: 1600px;
+    height: 800px;
+    
+}
+
+#screen{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: blue;
+    border: 1px solid #000000;
+    z-index: 0;
+    top: 0;
+    left: 0;
+}
+/* Nochmal überarbeiten, der canvas soll nur das Zeichengebiet sein, nicht der ganze screen 
+Maybe auch zwei canvas, 1x für den User Interaktiven, 1x für den non Interactable Teil
+*/
+#SpellContainer{
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 900px;
+    height: 450px;
+}
+
+#Spellslot{
+    position: absolute;
+    border: 1px solid black;
+    background-color: rgba(100, 89, 77, 0);
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+}
+
+#Circle{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: flex;
+}
+
+.background{
+    display: none;
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    border: 1px solid #000000;
+}
+
+/*Spellbook*/
+
+#book{
+    margin-top: 1%;
+    position: relative;
+    width: 200px;
+    height: 200px;
+    background-color: brown;
+    z-index: 3;
+}
+
+.current{
+    display: none;
+    position: relative;
+    width: 50%;
+    height: 50%;
+    z-index: 4;
+}
+
+.spell .spellbook{
+    display: none;
+    background-color: aqua;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 50%;
+    z-index: 4;
+}
+
+.spell .show{
+    display: block;
+    position: absolute;
+    top: 10%;
+    left: 25%;
+    z-index: 5;
+}
+
+.show{
+    display: block;
+}
+
+#Scoreboard{
+    width: 50px;
+    height: 10px;
+    position: absolute;
+    right: 0px;
+    top: 0px;
+}
+
+/*Interagierbare Elemente des Spiels*/
+
+.clickable{
+    border: 10px solid gray;
+    outline: 2px solid black;
+    cursor: pointer;
+    position: relative;
+    border-radius: 100%;
+}
+
+.clickable:hover{
+    border: 10px solid yellow;
+    cursor: pointer;
+}
+
+.clickable:before{
+    content: "";
+    outline: 2px solid white;
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    right: -12px;
+    bottom: -12px;
+    border-radius: 100%;
+}
+
+#fire{
+    position: absolute;
+    left: 12.5%;
+    top: 25%;
+    width: 25%;
+    height: 50%;
+    background-color: red;
+    color: black;
+}
+
+#lightning{
+    position: absolute;
+    left: 62.5%;
+    top: 25%;
+    width: 25%;
+    height: 50%;
+    background-color: yellow;
+    color: black;
+}
+
+#reset{
+    position: relative;
+    width: 200px;
+    height: 200px;
+    background-color: darkgray;
+    color: black;
+}
+
+.Circle{
+    position: absolute;
+    background-color: gray;
+    border: 2px solid black;
+    z-index: 3;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+}
+
+#C2{
+    left: 25%;
+    top: 25%;
+}
+
+#C3{
+    left: 50%;
+    top: 10%;
+}
+
+/* AB hier ist die Nav Bar*/
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    padding-top: 25px;
+    padding-bottom: 20px;
+    background-color: black;
+    color: white;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 10%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    z-index: 6;
+}
+
+nav div{
+    padding-left: 10px;
+}
+
+nav ul{
+    list-style-type: none;
+}
+
+a{
+    color: white;
+    font-size: xx-large;
+    text-decoration: none;
+}
+
+a:visited{
+    color: white;
+    text-decoration: none;
+}
+
+nav ul li a:hover{
+    color: aqua;
+    transition: 0.2s;
+}
+
+.Link{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bolder;
+    display: inline-flex;
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+section{
+    padding-top: 5%;
+}
+
+/* Gallery Section im About Teil*/
+
+.Gallery{
+    width: 20%;
+    height: 10%;
+    display: flex;
+}
+
+/*  Drop down menu
+    background text moving when entering (e.g Login page -> the word "password" moves from background to top of the box
+    About section: moving gallery of all pictures + zoom in when mouse over
+
+    Die Nav bar setzt sich entwerder über den Titel oder mit padding (wie es jetzt ist) ist halt ein leerer platz über der obersten section
+*/

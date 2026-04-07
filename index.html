@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Just a Game for me to learn">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WizardWizardingWizardly</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <nav>
+        <div>Logo</div>
+        <ul id="ListHeader">
+            <li class="Link"><a href="#Game">Game</a></li>
+            <li class="Link"><a href="#About">About</a></li>
+        </ul>
+    </nav>
+
+    <section id="Game">
+    <h1>WizardWizardingWizardly</h1>
+
+    <div id="container">
+        <canvas id="screen"></canvas>
+
+        <div id="SpellContainer">
+            <canvas id="Spellslot"></canvas>
+            <img id="Circle" src="Fire.png" alt="The Spell">
+            <button draggable="true" id="C1" class="Circle" ondragstart="startDrag('C1')" ondragend="endDrag()" ondrag="draw('C1', event)" ondragenter="countNode('C1')"></button>
+            <button draggable="true" id="C2" class="Circle" ondragstart="startDrag('C2')" ondragend="endDrag()" ondrag="draw('C2', event)" ondragenter="countNode('C2')"></button>
+            <button draggable="true" id="C3" class="Circle" ondragstart="startDrag('C3')" ondragend="endDrag()" ondrag="draw('C3', event)" ondragenter="countNode('C3')"></button>
+        </div>
+
+        <div id="overlay" class="background"></div>
+
+        <div class="spell">
+        <span class="spellbook" id="sp">
+            <h1>Spells</h1>
+            <button id="fire" class="clickable" onclick="setSpell('Fire.png')">Fire</button>
+            <button id="lightning" class="clickable" onclick="setSpell('Lightning.png')">Lightning</button>
+        </span>
+        </div>
+
+        <div id="Scoreboard">
+            <h5>Score</h5>
+            <div id="Money"></div>
+        </div>
+    </div>
+
+    <div class="current">
+        <img id="SpellVisual" src="" alt="This is the Spell">
+    </div>
+
+    <button id="book" class="clickable" onclick="bookOpen()">Spellbook</button>
+    <button id="reset" class="clickable" onclick="reset()">Clear</button>
+    </section>
+    <section id="About">
+        <h1>About</h1>
+        <div>
+            Just a small Project to learn about Websites.
+            <br>
+            All of the pictures were hand-drawn in MS Paint.
+            <img src="Fire.png" alt="Fire Spell" class="Gallery">
+            <img src="Lightning.png" alt="Lightning Spell" class="Gallery">
+        </div>
+    </section>
+</body>
+</html>
